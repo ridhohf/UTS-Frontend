@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pendataan Mahasiswa</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Sistem Pendataan Mahasiswa</h1>
+    </header>
+
+    <nav>
+      <button class="nav-btn active" onclick="showTab('mahasiswa')">
+        Data Mahasiswa
+      </button>
+      <button class="nav-btn" onclick="showTab('aktivitas')">
+        Data Aktivitas
+      </button>
+      <button class="nav-btn" onclick="showTab('statistik')">Statistik</button>
+    </nav>
+
+    <div id="notif" class="notif"></div>
+
+    <main>
+      <!-- Tab Mahasiswa -->
+      <section id="mahasiswa" class="tab active">
+        <div class="header-section">
+          <h2>Data Mahasiswa</h2>
+          <button onclick="openModal('mahasiswa')" class="btn-add">
+            + Tambah
+          </button>
+        </div>
+        <input
+          type="text"
+          id="searchMhs"
+          placeholder="Cari nama, NIM, atau prodi..."
+          class="search"
+        />
+        <table id="tableMhs">
+          <thead>
+            <tr>
+              <th>Nama</th>
+              <th>NIM</th>
+              <th>Prodi</th>
+              <th>Angkatan</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <!-- Tab Aktivitas -->
+      <section id="aktivitas" class="tab">
+        <div class="header-section">
+          <h2>Data Aktivitas</h2>
+          <button onclick="openModal('aktivitas')" class="btn-add">
+            + Tambah
+          </button>
+        </div>
+        <input
+          type="text"
+          id="searchAkt"
+          placeholder="Cari NIM atau mata kuliah..."
+          class="search"
+        />
+        <table id="tableAkt">
+          <thead>
+            <tr>
+              <th>NIM</th>
+              <th>Nama</th>
+              <th>Mata Kuliah</th>
+              <th>Nilai</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <!-- Tab Statistik -->
+      <section id="statistik" class="tab">
+        <h2>Statistik</h2>
+        <div class="stats">
+          <div class="stat-card">
+            <h3>Total Mahasiswa</h3>
+            <p id="statTotal">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Mahasiswa Aktif</h3>
+            <p id="statAktif">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Total Aktivitas</h3>
+            <p id="statAktivitas">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Rata-rata Nilai</h3>
+            <p id="statNilai">0</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modal Mahasiswa -->
+    <div id="modalMhs" class="modal">
+      <div class="modal-box">
+        <h3 id="titleMhs">Tambah Mahasiswa</h3>
+        <form id="formMhs">
+          <label>Nama *</label>
+          <input type="text" id="nama" required />
+
+          <label>NIM *</label>
+          <input type="text" id="nim" required />
+
+          <label>Program Studi *</label>
+          <select id="prodi" required>
+            <option value="">Pilih Prodi</option>
+            <option value="Informatika">Informatika</option>
+            <option value="Sistem Informasi">Sistem Informasi</option>
+            <option value="Teknik Komputer">Teknik Komputer</option>
+          </select>
+
+          <label>Angkatan *</label>
+          <input type="number" id="angkatan" min="2000" max="2030" required />
+
+          <label>Jenis Kelamin *</label>
+          <div class="radio">
+            <label
+              ><input type="radio" name="gender" value="L" required />
+              Laki-laki</label
+            >
+            <label
+              ><input type="radio" name="gender" value="P" /> Perempuan</label
+            >
+          </div>
+
+          <label>Status *</label>
+          <select id="status" required>
+            <option value="Aktif">Aktif</option>
+            <option value="Cuti">Cuti</option>
+            <option value="Lulus">Lulus</option>
+          </select>
+
+          <div class="btn-group">
+            <button
+              type="button"
+              onclick="closeModal('modalMhs')"
+              class="btn-cancel"
+            >
+              Batal
+            </button>
+            <button type="submit" class="btn-save">Simpan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal Aktivitas -->
+    <div id="modalAkt" class="modal">
+      <div class="modal-box">
+        <h3 id="titleAkt">Tambah Aktivitas</h3>
+        <form id="formAkt">
+          <label>NIM *</label>
+          <input type="text" id="nimAkt" required />
+
+          <label>Mata Kuliah *</label>
+          <input type="text" id="matkul" required />
+
+          <label>Nilai (0-100) *</label>
+          <input type="number" id="nilai" min="0" max="100" required />
+
+          <label>Status *</label>
+          <select id="statusAkt" required>
+            <option value="Lulus">Lulus</option>
+            <option value="Tidak Lulus">Tidak Lulus</option>
+          </select>
+
+          <div class="btn-group">
+            <button
+              type="button"
+              onclick="closeModal('modalAkt')"
+              class="btn-cancel"
+            >
+              Batal
+            </button>
+            <button type="submit" class="btn-save">Simpan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <footer>
+      <p>&copy; Muhammad Ridho H</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
